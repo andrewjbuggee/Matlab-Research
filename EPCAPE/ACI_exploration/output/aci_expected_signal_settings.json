@@ -1,0 +1,96 @@
+{
+  "S": {
+    "gridLwp_gm2": [
+      15,
+      20,
+      30,
+      45,
+      70,
+      100,
+      150,
+      220,
+      320
+    ],
+    "gridNd_cm3": [
+      25,
+      50,
+      100,
+      200,
+      400,
+      800,
+      1600
+    ],
+    "gridSza_deg": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "interpolation": "spline",
+    "nOffGrid": 40,
+    "refLwp_gm2": 70,
+    "refSza_deg": 45,
+    "refNd_cm3": 200,
+    "lwpBinEdges_gm2": [
+      20,
+      30,
+      40,
+      55,
+      75,
+      100,
+      140,
+      200,
+      300
+    ],
+    "minBinCount": 8,
+    "nGroups": 3,
+    "nResponseBins": 6,
+    "maxNdExtrapolation": 4,
+    "nBootstrap": 2000,
+    "rngSeed": 2.0261201E+7,
+    "confidence_pct": 95,
+    "rBC_ngm3": 42,
+    "bcMac_m2g": 7.5,
+    "bcEnhancement": 2
+  },
+  "R": {
+    "libradtranFolder": "/Users/andrewbuggee/Documents/libRadtran-2.0.6",
+    "runFolder": "/Users/andrewbuggee/Documents/libRadtran-2.0.6/EPCAPE_ACI_expected_signal",
+    "nWorkers": 6,
+    "rerun": false,
+    "method": "reptran_mie",
+    "wavelength_nm": [
+      285,
+      2800
+    ],
+    "nStreams": 16,
+    "atmosphere": "afglms",
+    "pwv_mm": 20,
+    "albedo": 0.06,
+    "cloudBase_km": 0.34,
+    "cloudTemperature_K": 287,
+    "cloudPressure_hPa": 973,
+    "fad": 0.8,
+    "k": 0.8,
+    "nCloudLayers": 20,
+    "reLimits_um": [
+      1,
+      25
+    ],
+    "baseAod550": 0.1,
+    "baseAngstrom": 1,
+    "baseSsa": 0.97,
+    "baseG": 0.7,
+    "baseTop_km": 2,
+    "addG": 0.7,
+    "addAngstrom": 1,
+    "addAboveThickness_km": 1,
+    "cacheFolder": "/Users/andrewbuggee/Documents/MATLAB/Matlab-Research/EPCAPE/ACI_exploration/output",
+    "cw_gm4": 0.0024
+  }
+}
