@@ -1,7 +1,8 @@
-function fig = plot_posted_vs_mine_scatter(SS, X, fig_path, x_text, notes)
+function [fig, stats] = plot_posted_vs_mine_scatter(SS, X, fig_path, x_text, notes)
 % PLOT_POSTED_VS_MINE_SCATTER  Jeramy's posted retrievals against mine, hour by hour, in a 2 x 4 grid of scatter plots.
 %
 %   fig = plot_posted_vs_mine_scatter(SS, X, fig_path, x_text, notes)
+%   [fig, stats] = plot_posted_vs_mine_scatter(...)
 %
 %   One panel per method and period, laid out as the '9panel' version of
 %   plot_fig10_comparison.m: top row (a)-(d) = Pier low-cloud periods, bottom row
@@ -27,12 +28,19 @@ function fig = plot_posted_vs_mine_scatter(SS, X, fig_path, x_text, notes)
 %     x_text    what x is, printed on the second title line
 %     notes     struct of short notes printed in a panel, field = variable name
 %               (e.g. notes.sNd_LowCloudPeriod = '...'); [] for none
+%   Output
+%     fig       the figure (invisible)
+%     stats     table, one row per panel in the order (a)-(h): panel label, variable,
+%               hours, slope, intercept and R^2 of the fit (NaN where there are fewer
+%               than 3 hours). Lets the live script compare R^2 between versions of x.
 %
 %   Drawn INVISIBLE and saved with exportgraphics, like the other figures of the
 %   live script (exporting a visible figure has hung MATLAB R2024b); the caller
 %   closes it and shows the PNG (show_saved_png).
 
 if nargin < 5 || isempty(notes), notes = struct(); end
+stats = table('Size', [8 6], 'VariableTypes', {'string', 'string', 'double', 'double', 'double', 'double'}, ...
+              'VariableNames', {'panel', 'variable', 'hours', 'slope', 'intercept', 'R2'});
 
 periods = {'LowCloudPeriod', 'SoledadCloudEvent'};
 period_names = {'Low Cloud Periods', 'Soledad Cloud Events'};
@@ -42,7 +50,7 @@ titles = {'s_{CCN}', 's_\kappa', 's_{Nd,VAP}', 's_{ARG00}';
 marker_colors = {[0.00 0.59 1.00], [0.00 0.16 0.78]};   % the blues of plot_fig10_comparison.m (low cloud, Soledad)
 ink = [0.11 0.11 0.11];
 fit_color = [0.84 0.37 0.00];   % Okabe & Ito (2008) vermillion #D55E00, for the regression line
-fs = 16;                        % font size (points)
+fs = 21;                        % font size (points)
 
 fig = new_figure('Visible', 'off', 'Position', [100 100 1900 1000]);
 tl = tiledlayout(fig, 2, 4, 'TileSpacing', 'compact', 'Padding', 'compact');
@@ -55,6 +63,10 @@ for j = 1:2
         ok = isfinite(x) & isfinite(y);
         x = x(ok); y = y(ok);
         label = sprintf('(%c) %s', 'a' + 4 * (j - 1) + k - 1, titles{j, k});
+        ip = 4 * (j - 1) + k;   % panel number, 1-8
+        stats.panel(ip) = sprintf('(%c) %s, %s', 'a' + ip - 1, methods{k}, period_names{j});
+        stats.variable(ip) = col; stats.hours(ip) = numel(x);
+        stats.slope(ip) = NaN; stats.intercept(ip) = NaN; stats.R2(ip) = NaN;
 
         if numel(x) >= 3
             lim = [0, 1.05 * max([x; y])];
@@ -64,6 +76,7 @@ for j = 1:2
             c = polyfit(x, y, 1);                          % least-squares fit y = c(1) x + c(2)
             y_fit = polyval(c, x);
             R2 = 1 - sum((y - y_fit) .^ 2) / sum((y - mean(y)) .^ 2);   % coefficient of determination
+            stats.slope(ip) = c(1); stats.intercept(ip) = c(2); stats.R2(ip) = R2;
             h_fit = plot(ax, lim, polyval(c, lim), '-', 'Color', fit_color, 'LineWidth', 2, ...
                          'DisplayName', 'least-squares fit');
             text(ax, 0.97, 0.04, {sprintf('y = %.2f x %+.3f', c(1), c(2)), sprintf('R^2 = %.2f', R2), ...
@@ -93,7 +106,7 @@ for j = 1:2
         end
     end
 end
-title(tl, {'Jeramy''s posted 1-h retrievals against mine, hour by hour', x_text}, 'FontSize', fs + 2);
+title(tl, {'Jeramy''s posted 1-h retrievals against mine, hour by hour', x_text}, 'FontSize', fs + 5);
 
 if ~isempty(fig_path)
     exportgraphics(fig, fig_path, 'Resolution', 200);

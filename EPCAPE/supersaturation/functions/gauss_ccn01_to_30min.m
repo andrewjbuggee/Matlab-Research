@@ -1,4 +1,4 @@
-function out = gauss_ccn01_to_30min(t_s, meas_cm3, gauss_cm3, r2, r2_min, t30)
+function out = gauss_ccn01_to_30min(t_s, meas_cm3, gauss_cm3, r2, r2_min, t30, skip_s)
 % GAUSS_CCN01_TO_30MIN  Put Sourita Saha's 1-s Gaussian-corrected 0.1 % CCN onto the posted 30-min rows.
 %
 %   out = gauss_ccn01_to_30min(t_s, meas_cm3, gauss_cm3, r2, r2_min, t30)
@@ -34,6 +34,11 @@ function out = gauss_ccn01_to_30min(t_s, meas_cm3, gauss_cm3, r2, r2_min, t30)
 %     r2         R^2 of each sample's Gaussian fit
 %     r2_min     samples with r2 < r2_min are not used
 %     t30        start times of the posted 30-min rows (datetime column, regular 30-min grid)
+%     skip_s     (optional, default 0) seconds dropped at the START of every stage before
+%                averaging. Jeramy Dedrick removed 1-min CCN data with an ARM QC flag > 0,
+%                "which should exclude the ramping periods" (email of 30 Nov 2026).
+%                Sourita's file has no QC column, so dropping the first skip_s seconds
+%                after each setpoint change is my stand-in for that QC screen.
 %   Output struct (each field numel(t30) x 1; NaN where no stage falls in the row)
 %     ratio            stage sum(gauss) / sum(measured) = ratio of the stage means
 %     meas_stage_cm3   stage mean of the measured CCN, cm-3 (no 1.57 factor)
@@ -51,6 +56,17 @@ gauss_cm3 = gauss_cm3(keep); gauss_cm3 = gauss_cm3(order);
 % 1. stages: a new stage starts after a gap of more than 60 s between samples
 stage = cumsum([true; diff(t_s) > seconds(60)]);   % stage number of each sample
 n_stage = stage(end);
+
+% 1b. optional: drop the first skip_s seconds of every stage (the ramp after a setpoint change)
+if nargin >= 7 && skip_s > 0
+    t_start = accumarray(stage, datenum(t_s), [n_stage 1], @min);          % stage start, datenum (days)
+    since_start_s = (datenum(t_s) - t_start(stage)) * 86400;               % seconds since the stage began
+    in_ramp = since_start_s < skip_s;
+    t_s = t_s(~in_ramp); meas_cm3 = meas_cm3(~in_ramp); gauss_cm3 = gauss_cm3(~in_ramp);
+    stage = stage(~in_ramp);
+    [~, ~, stage] = unique(stage);                                         % renumber 1..n_stage
+    n_stage = max(stage);
+end
 sum_meas  = accumarray(stage, meas_cm3, [n_stage 1]);    % cm-3 s
 sum_gauss = accumarray(stage, gauss_cm3, [n_stage 1]);   % cm-3 s
 n_in_stage = accumarray(stage, 1, [n_stage 1]);

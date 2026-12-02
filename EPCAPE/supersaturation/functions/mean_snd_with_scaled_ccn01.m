@@ -1,4 +1,4 @@
-function mean_s_pct = mean_snd_with_scaled_ccn01(t, nd_cm3, factor, t_hour, ccn_hour_cm3)
+function mean_s_pct = mean_snd_with_scaled_ccn01(t, nd_cm3, factor, t_hour, ccn_hour_cm3, rule)
 % MEAN_SND_WITH_SCALED_CCN01  Mean cloud-scene supersaturation (%) if the CCN count at 0.1 % were scaled.
 %
 %   mean_s_pct = mean_snd_with_scaled_ccn01(t, nd_cm3, factor, t_hour, ccn_hour_cm3)
@@ -21,11 +21,12 @@ function mean_s_pct = mean_snd_with_scaled_ccn01(t, nd_cm3, factor, t_hour, ccn_
 %   Output
 %     mean_s_pct    mean retrieved supersaturation, % (hours that give no retrieval are skipped)
 
+if nargin < 6 || isempty(rule), rule = "ver1"; end   % lookup rule of retrieve_s_pct ("ver1" or "jd")
 s_pct = NaN(numel(t), 1);
 for i = 1:numel(t)
     spec = ccn_spectrum_at_hour(t(i), t_hour, ccn_hour_cm3);
     spec(1) = spec(1) * factor;
-    s_pct(i) = retrieve_supersaturation_pct(nd_cm3(i), spec);
+    s_pct(i) = retrieve_s_pct(nd_cm3(i), spec, rule);
 end
 mean_s_pct = mean(s_pct, 'omitnan');
 
