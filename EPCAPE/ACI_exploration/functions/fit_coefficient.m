@@ -15,7 +15,7 @@
 %   ci       - [low high] bootstrap confidence interval
 %   se       - bootstrap standard error
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [estimate, ci, se] = fit_coefficient(fit, name)

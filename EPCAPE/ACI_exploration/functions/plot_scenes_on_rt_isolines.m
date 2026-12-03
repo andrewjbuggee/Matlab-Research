@@ -39,7 +39,7 @@
 %
 % DEPENDENCIES: binned_statistics.m, group_names.m, EPCAPE/supersaturation/functions (new_figure.m)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function plot_scenes_on_rt_isolines(rt, panels, opt, style, png_path)

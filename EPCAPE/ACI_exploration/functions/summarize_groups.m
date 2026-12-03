@@ -18,7 +18,7 @@
 %   stats - table with one row per group:
 %       group, n, n_days, mean, ci_low, ci_high
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function stats = summarize_groups(x, group, block, n_groups, varargin)

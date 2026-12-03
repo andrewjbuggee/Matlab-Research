@@ -58,7 +58,7 @@
 %     applications. Bull. Amer. Meteor. Soc., 86, 225-233,
 %     doi:10.1175/BAMS-86-2-225.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [z_lcl_m, T_lcl_K] = lcl_height_m(temp_degC, rh_pct)

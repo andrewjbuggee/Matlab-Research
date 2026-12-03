@@ -31,7 +31,7 @@
 %   block_list - (n_blocks x 1) the block labels, in the order of block_mean
 %   n_in_block - (n_blocks x 1) number of used rows in each block
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [within, block_mean, block_list, n_in_block] = split_within_between(X, block, rows, min_count)

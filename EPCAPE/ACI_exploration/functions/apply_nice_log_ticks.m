@@ -15,7 +15,7 @@
 % OUTPUTS:
 %   none (the axes are changed)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function apply_nice_log_ticks(ax, which_axis)

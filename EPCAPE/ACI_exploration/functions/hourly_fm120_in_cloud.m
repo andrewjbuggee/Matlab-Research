@@ -39,7 +39,7 @@
 %   Dedrick, J. L., and coauthors, 2026: J. Atmos. Sci., 83, 1061-1082,
 %     doi:10.1175/JAS-D-26-0004.1 (supplement Text S7).
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function C = hourly_fm120_in_cloud(fm, t_hour, D, varargin)

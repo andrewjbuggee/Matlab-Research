@@ -20,7 +20,7 @@
 %   edges - the n_groups + 1 group boundaries, in the units of x
 %           (edges(1) = smallest value used, edges(end) = largest)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [group, edges] = quantile_groups(x, n_groups, rows)

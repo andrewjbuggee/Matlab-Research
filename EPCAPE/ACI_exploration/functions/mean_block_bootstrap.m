@@ -17,7 +17,7 @@
 %   ci - [low high] bootstrap confidence interval
 %   n  - number of samples used
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [m, ci, n] = mean_block_bootstrap(x, block, varargin)

@@ -79,7 +79,7 @@
 %   Wilks, D. S., 2011: Statistical Methods in the Atmospheric Sciences,
 %     3rd ed. Academic Press (bootstrap for serially correlated data).
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function fit = fit_linear_model_block_bootstrap(y, X, block, varargin)

@@ -36,7 +36,7 @@
 %
 % DEPENDENCIES: EPCAPE/supersaturation/functions (new_figure.m)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function plot_response_summary(rows, opt, style, png_path)

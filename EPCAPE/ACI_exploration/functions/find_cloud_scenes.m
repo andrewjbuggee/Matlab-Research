@@ -81,7 +81,7 @@
 %     Observations and large-eddy simulation. J. Atmos. Sci., 77, 1065-1080,
 %     doi:10.1175/JAS-D-19-0261.1.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [pass, M, cascade] = find_cloud_scenes(D, F)

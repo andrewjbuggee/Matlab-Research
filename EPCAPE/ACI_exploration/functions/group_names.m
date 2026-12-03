@@ -16,7 +16,7 @@
 %   split_name - "third", "quarter", "fifth" or "group"
 %   colors     - (n_groups x 3) RGB, light (lowest) to dark (highest)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [names, split_name, colors] = group_names(n_groups, style)

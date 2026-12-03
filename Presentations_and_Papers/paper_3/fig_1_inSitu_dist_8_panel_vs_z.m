@@ -214,7 +214,7 @@ figure1 = figure;
 plt_clr_1   = mySavedColors(68,'fixed');
 plt_clr_2   = mySavedColors(67,'fixed');
 
-fnt_sz      = 18;
+fnt_sz      = 22;
 ttl_fnt     = 20;
 alpha_inner = 0.30;
 ln_w        = 1.5;

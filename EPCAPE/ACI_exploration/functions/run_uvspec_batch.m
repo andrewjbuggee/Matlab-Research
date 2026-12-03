@@ -27,7 +27,7 @@
 %       failed     the input files of those runs
 %       first_error  the first lines of the first failed run's .ERR file
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function info = run_uvspec_batch(inp_files, uvspec_path, n_workers)

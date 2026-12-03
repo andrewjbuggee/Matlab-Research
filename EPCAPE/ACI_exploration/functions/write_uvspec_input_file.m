@@ -77,7 +77,7 @@
 %     transfer in multiple scattering and emitting layered media. Appl.
 %     Opt., 27, 2502-2509.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function write_uvspec_input_file(inp_path, run)

@@ -25,7 +25,7 @@
 %
 % DEPENDENCIES: EPCAPE/supersaturation/functions (new_figure.m)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function plot_scene_inventory(cascade, W, S, style, png_path)

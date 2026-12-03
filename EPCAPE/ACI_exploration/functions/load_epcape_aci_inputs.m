@@ -54,7 +54,7 @@
 %   EPCAPE/SW_trans_vs_CCN/functions, EPCAPE/SW_transmittance,
 %   EPCAPE/Dedrick_2026_coupled_cases, EPCAPE/supersaturation/functions
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [D, H, A, fm] = load_epcape_aci_inputs(paths, opt)

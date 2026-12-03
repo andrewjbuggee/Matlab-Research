@@ -93,7 +93,7 @@
 %     shortwave cloud effects. J. Geophys. Res., 105, 15609-15626.
 %     (publication details from memory)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [cases, info] = libradtran_sw_transmittance(cases, R, experiment)

@@ -47,7 +47,7 @@
 %                                  reference slopes through)
 %   x_ref      - (1 x p) the reference values of all predictors
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [y_adjusted, line, x_ref] = adjust_for_covariates(fit, y, X, keep, x_ref_given)

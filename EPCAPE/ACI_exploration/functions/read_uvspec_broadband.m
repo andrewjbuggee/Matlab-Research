@@ -26,7 +26,7 @@
 %   up_Wm2      - upwelling (reflected) irradiance at the surface (W m-2)
 %   All NaN if the file is missing or does not hold three numbers.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [down_Wm2, direct_Wm2, up_Wm2] = read_uvspec_broadband(out_file, method)

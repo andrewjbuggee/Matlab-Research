@@ -21,7 +21,7 @@
 %       line.fit, line.reference                line widths, points
 %       resolution_dpi                          resolution of the saved PNG files
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function style = aci_plot_style()

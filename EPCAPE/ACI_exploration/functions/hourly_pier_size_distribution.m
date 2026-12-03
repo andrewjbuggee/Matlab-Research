@@ -129,7 +129,7 @@
 %     boundary layer. Geophys. Res. Lett., 13, 125-128,
 %     doi:10.1029/GL013i002p00125.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function A = hourly_pier_size_distribution(psd_file, varargin)

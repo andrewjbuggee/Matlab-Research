@@ -38,7 +38,7 @@
 %   Dedrick, J. L., and coauthors, 2026: J. Atmos. Sci., 83, 1061-1082,
 %     doi:10.1175/JAS-D-26-0004.1.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function met = read_surface_met_1min(file, t_min)

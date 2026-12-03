@@ -29,7 +29,7 @@
 %
 % DEPENDENCIES: group_names.m, EPCAPE/supersaturation/functions (new_figure.m)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function cells = plot_group_heatmap(T_adjusted, row_var, col_var, min_count, style, png_path)

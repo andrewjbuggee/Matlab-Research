@@ -41,7 +41,7 @@
 %   nd_cm3       - radiative droplet number (n x 1), cm-3; NaN where not defined
 %   extrapolated - logical (n x 1): the value lies beyond the calculated range of N_d
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [nd_cm3, extrapolated] = radiative_droplet_number(rt, T_sw, lwp_gm2, mu0, maxExtrapolation)

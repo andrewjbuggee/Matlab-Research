@@ -33,7 +33,7 @@
 %       T_at                   handle: T_SW at the same arguments
 %       method                 as given
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function rt = transmittance_grid_interpolant(G, method)

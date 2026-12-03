@@ -16,7 +16,7 @@
 %   rows - the table with the new row:
 %          section, label, estimate, ci_low, ci_high, n, n_days
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function rows = add_summary_row(rows, section, label, fit, name)

@@ -13,7 +13,7 @@
 % OUTPUTS:
 %   y - log(x) where x > 0 and finite, NaN elsewhere (same size as x)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function y = safe_log(x)

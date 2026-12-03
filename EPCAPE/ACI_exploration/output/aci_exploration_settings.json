@@ -1,6 +1,6 @@
 {
   "applyDaytime": true,
-  "szaMax_deg": 80,
+  "szaMax_deg": 60,
   "applyLwp": true,
   "lwpMin_gm2": 20,
   "lwpMax_gm2": 300,
@@ -11,7 +11,7 @@
   "requireArscl": false,
   "applyLiquid": true,
   "maxCloudTop_m": 3000,
-  "maxCloudBase_m": 3000,
+  "maxCloudBase_m": 2750,
   "applyPersistence": true,
   "persistenceSites": "Pier",
   "persistHalfWindow_min": 10,

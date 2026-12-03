@@ -73,7 +73,7 @@
 %     from MFRSR Using Min Algorithm (MFRSRCLDOD1MIN), ARM Mobile Facility
 %     (EPC) M1, doi:10.5439/1027296.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function mfrsr = read_mfrsr_cldod_1min(file, t_min, qc_mode)

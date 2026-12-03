@@ -41,7 +41,7 @@
 %
 % DEPENDENCIES: apply_nice_log_ticks.m, EPCAPE/supersaturation/functions (new_figure.m)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function plot_rt_sensitivities(rt, opt, style, png_path)

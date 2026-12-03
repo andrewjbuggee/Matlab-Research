@@ -48,7 +48,7 @@
 %   list_file - full path of the list file to give to "aerosol_file explicit";
 %               "" if no slab has any optical depth
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function list_file = write_uvspec_aerosol_files(slabs, folder, tag)

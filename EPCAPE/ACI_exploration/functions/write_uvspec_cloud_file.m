@@ -25,7 +25,7 @@
 %     B. Richter: libRadtran user's guide (the copy in doc/libRadtran.pdf
 %     of libRadtran 2.0.6).
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function write_uvspec_cloud_file(cloud, file_path)

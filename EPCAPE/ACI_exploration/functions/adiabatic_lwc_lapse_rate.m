@@ -55,7 +55,7 @@
 %   Bolton, D., 1980: The computation of equivalent potential temperature.
 %     Mon. Wea. Rev., 108, 1046-1053. (publication details from memory)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function [c_w_gm4, gamma_moist_Kkm] = adiabatic_lwc_lapse_rate(temp_K, pres_hPa)

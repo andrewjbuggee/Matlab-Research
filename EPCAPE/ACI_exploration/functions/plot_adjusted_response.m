@@ -43,7 +43,7 @@
 %
 % DEPENDENCIES: binned_statistics.m, apply_nice_log_ticks.m, EPCAPE/supersaturation/functions (new_figure.m)
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function plot_adjusted_response(panels, opt, style, png_path)

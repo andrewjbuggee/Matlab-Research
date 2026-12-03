@@ -18,7 +18,7 @@
 %   B - table with one row per bin:
 %       x_median, y_median, y_p25, y_p75, n
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function B = binned_statistics(x, y, edges, min_count)

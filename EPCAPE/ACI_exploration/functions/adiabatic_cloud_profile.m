@@ -80,7 +80,7 @@
 %     knowledge and perspectives. Rev. Geophys., 56, 409-453,
 %     doi:10.1029/2017RG000593.
 %
-% By Andrew John Buggee
+% By Andrew John Buggee, with help from Claude
 %%
 
 function cloud = adiabatic_cloud_profile(lwp_gm2, nd_cm3, base_km, lwcSlope_gm4, k, n_layers, re_limits_um)
