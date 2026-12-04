@@ -27,7 +27,7 @@
   "minCoverage": 0.5,
   "utcOffset_h": -8,
   "maxTswForLog": 0.98,
-  "ccnSetpoint_pct": 0.2,
+  "ccnSetpoint_pct": 0.1,
   "nGroups": 3,
   "fmCloudLwc_gm3": 0.01,
   "fmMinIntervals": 6,

@@ -4,7 +4,7 @@
 %   MATLAB's log() returns a complex number for a negative input and -Inf
 %   for zero, and both pass silently into later arithmetic. Every logarithm
 %   in this analysis is of a physical quantity that must be positive (a
-%   concentration, a liquid water path, an optical depth), so a
+%   concentration, a liquid water path, an optical depth, etc), so a
 %   non-positive value means "no usable measurement" and becomes NaN.
 %
 % INPUTS:
