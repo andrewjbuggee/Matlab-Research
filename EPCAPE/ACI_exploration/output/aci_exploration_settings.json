@@ -36,6 +36,7 @@
   "rngSeed": 2.0261201E+7,
   "confidence_pct": 95,
   "minScenesPerDay": 4,
+  "lowNd_cm3": 50,
   "refLwp_gm2": 70,
   "refSza_deg": 45,
   "lwpBinEdges_gm2": [

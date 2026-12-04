@@ -1,0 +1,22 @@
+{
+  "P": {
+    "window_min": 120,
+    "minTau": 7,
+    "lwpRange_gm2": [
+      20,
+      300
+    ],
+    "maxCloudTop_m": 3000,
+    "minCloudBaseTemp_K": 273,
+    "utcOffset_h": -8
+  },
+  "ver2_changes": {
+    "szaMax_deg": 60,
+    "maxCloudBase_m": 2750,
+    "ccnSetpoint_pct": 0.1
+  },
+  "lowNd_cm3": 50,
+  "nBootstrap": 2000,
+  "rngSeed": 2.0261201E+7,
+  "run": "2026-12-04 12:07"
+}
