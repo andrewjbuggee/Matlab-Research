@@ -1,6 +1,6 @@
 {
   "applyDaytime": true,
-  "szaMax_deg": 60,
+  "szaMax_deg": 80,
   "applyLwp": true,
   "lwpMin_gm2": 20,
   "lwpMax_gm2": 300,
@@ -14,7 +14,7 @@
   "maxCloudBase_m": 2750,
   "applyPersistence": true,
   "persistenceSites": "Pier",
-  "persistHalfWindow_min": 10,
+  "persistHalfWindow_min": 30,
   "persistMinFraction": 0.9,
   "persistMinCoverage": 0.5,
   "applyOvercast": true,
