@@ -23,7 +23,7 @@
   "maxCbhAboveLcl_m": 150,
   "coupledSmooth_min": 10,
   "averageWindow_min": 30,
-  "minPassFraction": 0.5,
+  "minPassFraction": 0.666,
   "minCoverage": 0.5,
   "utcOffset_h": -8,
   "maxTswForLog": 0.98,

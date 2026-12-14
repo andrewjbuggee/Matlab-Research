@@ -196,7 +196,7 @@
 %   find_insitu_cloud_base, plot_ensemble_adiabaticity,
 %   plot_adiabaticity_base_comparison
 %
-% By Andrew John Buggee
+% By Andrew John Buggee with help from Claude
 %%
 
 function adiab = compute_adiabaticity_Wood2005(altitude_m, lwc_g_m3, temp_C, pres_hPa, options)
