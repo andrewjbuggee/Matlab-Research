@@ -18,7 +18,7 @@
 %               interpolated soundings at fixed fractions of the cloud depth
 %               (read_interpsonde_cloud_levels_1min.m)
 %
-%   Gamma_ad and the in-cloud means are computed by Andrew's
+%   Gamma_ad and the in-cloud means are computed by my
 %   compute_adiabaticity_Wood2005.m (Hyperspectral_Cloud_Retrievals/
 %   VOCALS_REx), so that the ground-based and the in-situ (VOCALS-REx,
 %   ORACLES) adiabaticities share one implementation of the thermodynamics.

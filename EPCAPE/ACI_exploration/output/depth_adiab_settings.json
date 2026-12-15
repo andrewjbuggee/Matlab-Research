@@ -70,7 +70,28 @@
       0,
       1.2
     ],
+    "fadClassEdges": [
+      0.1,
+      0.8,
+      1.2,
+      2
+    ],
+    "drizzleSource": "arscl",
     "rebuildLayerCache": false,
+    "sondeProfileFolder": "/Users/andrewbuggee/Documents/VS_CODE/Python-Research/EPCAPE/data/arm_subset/pblh_sonde_M1",
+    "sondeRhThresholds_pct": [
+      95,
+      98
+    ],
+    "sondeCrossDelay_min": 2,
+    "microbaseFolder": "/Volumes/My Passport/SCRIPPS/DOE_ARM/EPCAPE/arm_subset/microbase_M1",
+    "microbaseMaxHeight_m": 4000,
+    "microbaseMinProfiles": 8,
+    "microbaseRejectBits": [
+      4,
+      5,
+      6
+    ],
     "binRatio": 1.1,
     "minPerBin": 15,
     "rtFad": [

@@ -32,6 +32,8 @@
 %                y_limits          y-axis limits in plotted units ([] = automatic)
 %   opt      - struct with the fields
 %                n_bins            number of equal-count bins of x
+%                show_bins         true = draw the median and middle 50 % in the
+%                                  equal-count bins (optional; default true)
 %                reference_labels  cell array, legend entries of the reference lines
 %                n_cols            number of panel columns
 %                y_log             true = logarithmic y axis
@@ -49,6 +51,9 @@
 function plot_adjusted_response(panels, opt, style, png_path)
 
 n_panels = numel(panels);
+
+% the binned medians are drawn unless the caller turns them off (older callers do not set the field)
+show_bins = ~isfield(opt, 'show_bins') || opt.show_bins;
 n_cols = opt.n_cols;
 n_rows = ceil(n_panels / n_cols);
 reference_styles = {'--', ':', '-.'};                 % one line style per reference line
@@ -102,12 +107,15 @@ for pp = 1:n_panels
     h_fit = plot(ax, x_line, P.y_back(y_model), '-', 'Color', style.color.orange, 'LineWidth', style.line.fit + 0.4);
 
 
-    % ----- medians in equal-count bins of the predictor -----
-    bin_edges = prctile(x, linspace(0, 100, opt.n_bins + 1));
-    B = binned_statistics(x, y, bin_edges);
-    h_bins = errorbar(ax, B.x_median, B.y_median, B.y_median - B.y_p25, B.y_p75 - B.y_median, 'o', ...
-        'Color', style.color.ink, 'MarkerFaceColor', 'w', 'MarkerSize', style.marker.bin, ...
-        'LineWidth', 1.1, 'CapSize', 0);
+    % ----- medians in equal-count bins of the predictor (only if opt.show_bins) -----
+    h_bins = gobjects(0);
+    if show_bins
+        bin_edges = prctile(x, linspace(0, 100, opt.n_bins + 1));
+        B = binned_statistics(x, y, bin_edges);
+        h_bins = errorbar(ax, B.x_median, B.y_median, B.y_median - B.y_p25, B.y_p75 - B.y_median, 'o', ...
+            'Color', style.color.ink, 'MarkerFaceColor', 'w', 'MarkerSize', style.marker.bin, ...
+            'LineWidth', 1.1, 'CapSize', 0);
+    end
 
 
     % ----- axes and the numbers -----
@@ -137,6 +145,9 @@ for pp = 1:n_panels
         legend_handles = [h_points, h_bins, h_fit, h_refs'];
         legend_labels  = [{'one sample, adjusted', 'median and middle 50 % in equal-count bins', 'fitted line'}, ...
                           reshape(opt.reference_labels(1:numel(h_refs)), 1, [])];
+        if ~show_bins
+            legend_labels(2) = [];                % no binned medians, so no legend entry for them
+        end
     end
 
 end

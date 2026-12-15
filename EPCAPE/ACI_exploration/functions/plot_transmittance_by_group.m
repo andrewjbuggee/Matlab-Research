@@ -80,6 +80,9 @@ for vv = 1:n_vars
         in_group = G(vv).group == gg;
         B = binned_statistics(W.lwp_gm2(in_group), W.T_sw(in_group), S.lwpBinEdges_gm2, S.minBinCount);
         shown = isfinite(B.y_median);
+        if ~any(shown)
+            shown(1) = true;                           % no bin has S.minBinCount scenes: a NaN point draws nothing, but
+        end                                            % keeps the group in the legend (a small set of scenes)
 
         % a white line under the colored one separates the curve from the dots
         plot(ax1, B.x_median(shown), B.y_median(shown), '-', 'Color', 'w', 'LineWidth', style.line.fit + 2);
