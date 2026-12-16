@@ -37,6 +37,9 @@
 %                reference_labels  cell array, legend entries of the reference lines
 %                n_cols            number of panel columns
 %                y_log             true = logarithmic y axis
+%                note_position     'top' or 'bottom': corner (always left) of the
+%                                  printed numbers; take the one without points
+%                                  behind it (optional; default 'top')
 %   style    - struct from aci_plot_style.m
 %   png_path - where to save the figure (PNG)
 %
@@ -54,6 +57,13 @@ n_panels = numel(panels);
 
 % the binned medians are drawn unless the caller turns them off (older callers do not set the field)
 show_bins = ~isfield(opt, 'show_bins') || opt.show_bins;
+
+% the printed numbers go to the top left unless the caller asks for the bottom left
+note_y = 0.97;  note_align = 'top';
+if isfield(opt, 'note_position') && strcmp(opt.note_position, 'bottom')
+    note_y = 0.03;  note_align = 'bottom';
+end
+
 n_cols = opt.n_cols;
 n_rows = ceil(n_panels / n_cols);
 reference_styles = {'--', ':', '-.'};                 % one line style per reference line
@@ -137,7 +147,7 @@ for pp = 1:n_panels
     ylabel(ax, P.y_label, 'FontSize', style.font.label);
     title(ax, P.title, 'FontSize', style.font.title, 'FontWeight', 'bold', 'Color', style.color.ink);
 
-    text(ax, 0.03, 0.97, P.note, 'Units', 'normalized', 'VerticalAlignment', 'top', ...
+    text(ax, 0.03, note_y, P.note, 'Units', 'normalized', 'VerticalAlignment', note_align, ...
         'FontSize', style.font.note, 'Color', style.color.ink, 'BackgroundColor', 'w', 'Margin', 2);
 
     % the legend is built once, from the first panel
