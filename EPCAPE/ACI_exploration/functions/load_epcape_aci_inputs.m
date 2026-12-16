@@ -11,9 +11,11 @@
 %        tau_mfrsr   MFRSR cloud optical depth        (read_mfrsr_cldod_1min.m)
 %        re_um       MFRSR effective radius, micrometers
 %        sky_cover   MFRSR fraction of the sky dome covered by cloud (0-1)
-%        temp_degC, rh_pct, lcl_m   surface air temperature, relative
-%                    humidity and lifting condensation level
-%                    (read_surface_met_1min.m, lcl_height_m.m)
+%        temp_degC, rh_pct, pres_hPa   surface air temperature, relative
+%                    humidity and pressure (read_surface_met_1min.m)
+%        lcl_m       lifting condensation level of that air, m above the
+%                    station (lcl_height_romps2017_m.m, or lcl_height_m.m
+%                    if opt.lclMethod asks for it)
 %   H  an hourly timetable of the Pier CCN spectra (cm-3 at 0.1, 0.2, 0.4,
 %      0.6, 0.8, 1.0 % supersaturation), Dedrick's low-cloud flag and posted
 %      supersaturations (load_hourly_ccn_and_supersaturation.m). The
@@ -29,6 +31,9 @@
 %   to paths.cacheFile and loaded from there the next time. The base 1-min
 %   grid and the NDROP droplet number are themselves cached by the
 %   SW_trans_vs_CCN scripts; those caches are reused when they exist.
+%   The LCL is not in the cache. It is computed from the cached surface air
+%   after every load (well under a second), so opt.lclMethod can be changed
+%   without reading the files again.
 %
 % INPUTS:
 %   paths - struct with the fields
@@ -46,6 +51,9 @@
 %       rebuildCache  true = ignore paths.cacheFile and read everything again
 %       ndropQc       "strict" or "bad" (see read_ndrop_1min.m)
 %       mfrsrQc       "strict" or "bad" (see read_mfrsr_cldod_1min.m)
+%       lclMethod     (optional) "romps2017" = the exact expression of Romps
+%                     (2017), the default; "bolton1980" = Bolton (1980) with
+%                     a dry adiabat
 %
 % OUTPUTS:
 %   D, H, A, fm - as described above
@@ -61,7 +69,15 @@ function [D, H, A, fm] = load_epcape_aci_inputs(paths, opt)
 
 % Raise this number whenever the contents of the cache change (a new
 % column, a new field), so that an old cache file is rebuilt, not reused.
-cache_version = 3;
+% Version 4 (15 Dec 2026): surface pressure added, LCL no longer stored.
+cache_version = 4;
+
+% the formula of the lifting condensation level
+if isfield(opt, 'lclMethod')
+    lcl_method = string(opt.lclMethod);
+else
+    lcl_method = "romps2017";
+end
 
 
 % -------------------------------------------------------------------
@@ -81,6 +97,7 @@ if isfile(paths.cacheFile) && ~opt.rebuildCache
     if same_version && same_qc
         fprintf('Loaded the inputs from the cache %s\n  (built %s)\n', paths.cacheFile, cached.cacheInfo.built);
         D = cached.D;   H = cached.H;   A = cached.A;   fm = cached.fm;
+        D.lcl_m = surface_lcl_m(D, lcl_method);
         return
     end
 
@@ -142,7 +159,7 @@ D.sky_cover = mfrsr.sky_cover;
 
 
 % -------------------------------------------------------------------
-% ------------ Surface meteorology and the LCL (1 min) --------------
+% ------------------ Surface meteorology (1 min) --------------------
 % -------------------------------------------------------------------
 
 fprintf('Reading the surface meteorology ...\n');
@@ -150,7 +167,7 @@ met = read_surface_met_1min(paths.met, D.time);
 
 D.temp_degC = met.temp_degC;
 D.rh_pct    = met.rh_pct;
-D.lcl_m     = met.lcl_m;
+D.pres_hPa  = 10 * met.pres_kPa;            % kPa -> hPa
 
 
 
@@ -185,5 +202,35 @@ cacheInfo.built   = string(datetime('now', 'Format', 'yyyy-MM-dd HH:mm'));
 save(paths.cacheFile, 'D', 'H', 'A', 'fm', 'cacheInfo', '-v7.3');
 fprintf('Saved the inputs to %s\n', paths.cacheFile);
 
+
+
+% -------------------------------------------------------------------
+% ----------- Lifting condensation level (not in the cache) ---------
+% -------------------------------------------------------------------
+
+D.lcl_m = surface_lcl_m(D, lcl_method);
+
+
+end
+
+
+
+%% ------------------------------------------------------------------
+%  ---------- LCL of the surface air with the chosen formula ---------
+%  -------------------------------------------------------------------
+
+function lcl_m = surface_lcl_m(D, lcl_method)
+
+switch lcl_method
+    case "romps2017"
+        lcl_m = lcl_height_romps2017_m(D.temp_degC, D.rh_pct, D.pres_hPa);
+    case "bolton1980"
+        lcl_m = lcl_height_m(D.temp_degC, D.rh_pct);
+    otherwise
+        error([newline, 'load_epcape_aci_inputs: unknown lclMethod "%s". ', ...
+            'Use "romps2017" or "bolton1980".', newline], lcl_method);
+end
+
+fprintf('Lifting condensation level: %s\n', lcl_method);
 
 end

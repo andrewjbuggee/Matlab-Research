@@ -1,16 +1,17 @@
-%% Read the Scripps Pier surface meteorology (ARM MET) onto the 1-min grid and compute the LCL
+%% Read the Scripps Pier surface meteorology (ARM MET) onto the 1-min grid
 %
 % DESCRIPTION:
 %   Reads the 1-min surface air temperature, relative humidity, pressure
 %   and wind from the ARM surface meteorological station at the Scripps
 %   Pier (datastream epcmetM1.b1, merged into one campaign file by the
-%   Python project's combine_product.py, product "met_M1"), places them on
-%   the 1-min analysis grid, and adds the height of the lifting
-%   condensation level (lcl_height_m.m).
+%   Python project's combine_product.py, product "met_M1"), and places them
+%   on the 1-min analysis grid.
 %
-%   The LCL is what the coupled / decoupled test needs: Dedrick et al.
-%   (2026) call a low cloud "coupled to the marine boundary layer" when its
-%   base is within 150 m of the LCL, following Jones et al. (2011).
+%   Temperature, humidity and pressure give the lifting condensation level
+%   (LCL), which load_epcape_aci_inputs.m computes from them. The coupled /
+%   decoupled test needs it: Dedrick et al. (2026) call a low cloud "coupled
+%   to the marine boundary layer" when its base is within 150 m of the LCL,
+%   following Jones et al. (2011).
 %
 %   QC: a sample is kept when its ARM QC word is 0 (no test failed). The
 %   QC variables qc_temp_mean, qc_rh_mean and qc_atmos_pressure are used if
@@ -27,7 +28,6 @@
 %       pres_kPa      surface pressure (kPa)
 %       wspd_ms       vector-mean wind speed (m s-1; NaN if not in the file)
 %       wdir_deg      vector-mean wind direction (degrees from north; NaN if not in the file)
-%       lcl_m         lifting condensation level above the station (m)
 %
 % REFERENCES:
 %   ARM surface meteorological instrumentation (MET), datastream
@@ -112,13 +112,6 @@ for vv = 1:numel(file_names)
 
 end
 
-
-
-% -------------------------------------------------------------------
-% --------------------- Lifting condensation level ------------------
-% -------------------------------------------------------------------
-
-met.lcl_m = lcl_height_m(met.temp_degC, met.rh_pct);
 
 
 end

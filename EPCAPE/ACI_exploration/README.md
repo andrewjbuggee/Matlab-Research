@@ -2,7 +2,8 @@
 
 Two live scripts. `aci_exploration_sw_transmittance.mlx` (1 Dec 2026) looks for the signal in the observations.
 `aci_expected_signal_libradtran.mlx` (2 Dec 2026) computes with libRadtran the signal that aerosol should produce,
-and is described in its own section below.
+and is described in its own section below. `aci_exploration_lw_downwelling.mlx` (16 Dec 2026) asks the same question
+about the downwelling longwave radiation, day and night; it has its own section too.
 
 `aci_exploration_sw_transmittance.mlx` asks one question: do the EPCAPE data show a simple relationship between
 aerosol, cloud droplets and the shortwave (SW) transmittance under cloud that is worth more work? It finds
@@ -110,6 +111,49 @@ plane-parallel bias of each scene, from the model and the 1-min LWP.
 sun-angle dependence. The Eddington expression itself is written from memory, with no reference attached; it is
 checked only against the libRadtran runs (within 0.01 in S_N).
 
+## The longwave: `aci_exploration_lw_downwelling.mlx` (16 Dec 2026)
+The longwave (LW) companion of `aci_exploration_sw_transmittance_ver2.mlx`. It asks whether the downwelling LW
+irradiance at the Pier responds to the aerosol when there is cloud overhead, by day and by night, as Lubin and
+Vogelmann (2006) found at Barrow. Part 1 explains the physics with equations and citations. The data are those of the
+broadband pyrgeometer (ARM product `radflux1long`). The AERI spectra that Lubin and Vogelmann used are not on disk;
+ARM has them for the Pier (datastream `epcaerich1M1.b1`).
+
+**How to run.** Open it in MATLAB (written with R2026b) and press Run. It needs three files of the other scripts in
+`output/` (`aci_exploration_inputs.mat`, `aci_verdict_table.csv`, `libradtran_grid_reptran_mie.mat`) and libRadtran
+2.0.6. The first run takes about 8 minutes, most of them in `uvspec` (478 runs); with the caches in
+`output/lw_downwelling/` it takes about 1 minute. Delete `libradtran_lw_*.mat` there to repeat the calculations. The
+`uvspec` files are written to `EPCAPE_LW_expected_signal/` inside the libRadtran folder, outside this repository. The
+plain source is `plain_text/aci_exploration_lw_downwelling_plain.m`; the live script is regenerated from it as shown
+above (done in batch mode with R2026b).
+
+**What it found** (brackets are 95 % day-block bootstrap intervals; "per unit ln" is at fixed LWP, air temperature,
+cloud-base temperature, vapor pressure and sun)
+
+| | result |
+|---|---|
+| scenes | 3732 half-hour scenes (1866 h) on 202 days, 50 % of them at night; 27 % have an LWP below 40 g m⁻² |
+| how black the clouds are | effective emissivity 0.95 at about 35 g m⁻², 0.99 at about 60, 1.00 above 100; three times the water adds 0.6 [0.3, 1.0] W m⁻² |
+| closure | libRadtran with the radiosondes minus the pyrgeometer: -2.3 ± 2.0 W m⁻² under black cloud (145 launches), -5.7 ± 4.0 under clear sky (194) |
+| signal to expect (libRadtran) | per unit ln N_d: 3.0 W m⁻² near 8 g m⁻², 0.7 at 40, 0.2 at 70. The SW effect is 9 times larger at 15 g m⁻² and 130 times at 70 |
+| nothing held fixed | +12.5 [8.4, 16.3] W m⁻² per unit ln CCN, as large under black cloud: weather |
+| thin cloud (5-40 g m⁻²) | CCN +0.1 [-1.5, +1.8], N_acc +0.4 [-1.2, +2.4] W m⁻² per unit ln; expected 0.6; detectable about 2.4 |
+| nearly black cloud (40-100) | CCN +1.7 [+1.1, +2.5], N_acc +1.1 [+0.6, +1.6], where droplets can supply 0.3 at most; absent within single days |
+| black cloud (100-300, control) | +0.7 [-0.2, +1.5] and +0.7 [+0.2, +1.1]: what the weather leaves in the fit |
+| aerosol classes, thin cloud | Broad Aitken minus Bimodal: -3.0 [-4.8, -1.2] W m⁻²; absent within single days, halved by season and patchiness |
+| doubling N_acc at fixed LWP | SW -11.8 [-16.7, -7.3] W m⁻², LW +0.1 expected (24-h means under cloud, April-September) |
+
+**Verdict (Claude's assessment).** The broadband longwave at the Pier cannot show the longwave indirect effect: the
+clouds are mostly black, and the expected signal in the thin ones is a quarter of what these data could detect. More
+data of the same kind would not change that (17 to 19 times as many days). It is worth keeping for the surface energy
+budget. The effect itself is worth one more try with the AERI spectra. Two leads: the Broad Aitken contrast, and
+patchier cloud in cleaner air.
+
+**What is from a source and what is not.** The emissivity law and the split into geometric and volume absorption come
+from Stephens' notes, Garrett et al. (2002) and Lubin and Vogelmann (2006). Claude's own, and marked where they
+appear: the effective emissivity at the surface, the size sensitivity s, the sensitivity dF/d ln N_a built from them,
+and the split of the raw slope into parts. The Bibliography of the script says which papers were read and which are
+known from the abstract only.
+
 ## What is and is not independent
 T_SW (pyranometer), LWP (microwave radiometer), the in situ aerosol at the Pier and the FM-120 at Mt. Soledad are
 independent of each other. The MFRSR optical depth is another transmitted-light measurement; the MFRSR effective
@@ -124,6 +168,9 @@ All paths are set in Part 3 (`dataDir`). Everything was already on disk except t
 ```bash
 cd /Users/andrewbuggee/Documents/VS_CODE/Python-Research/EPCAPE && python download_data/download_arm.py met_M1 && python download_data/combine_product.py met_M1
 ```
+
+The longwave script needs nothing new. It reads the longwave columns of the RADFLUX file that the shortwave script uses
+already (`radflux_M1_*.nc`) and the radiosonde launches in `arm_subset/pblh_sonde_M1`.
 
 Two things about the posted aerosol file `EPCAPE_PSD_fits.txt` that affect the results (the counts, quotes and
 sources are in the header of `functions/hourly_pier_size_distribution.m`):
@@ -149,6 +196,11 @@ From the companion script: `libradtran_<set>.mat` and `.csv` for the six sets of
 `aci_radiative_droplet_number.csv` (N_rad of every scene), `aci_expected_signal_summary.csv`,
 `aci_expected_signal_settings.json` (settings and seed), and `rt_fig1` ... `rt_fig6` (PNG).
 
+From the longwave script, all in `output/lw_downwelling/`: `lw_scene_windows.csv` (one row per scene),
+`lw_response_summary.csv` (every fit of its Figure 12), `lw_verdict_table.csv`, `lw_settings.json` (settings and
+seed), `lw_fig1` ... `lw_fig13` (PNG), the model atmospheres (`.dat`), and the caches `libradtran_lw_grid.mat`,
+`libradtran_lw_sensitivity.mat`, `libradtran_lw_closure.mat` and `sonde_low_levels.mat`.
+
 ## functions/
 | File | What |
 |---|---|
@@ -165,6 +217,14 @@ From the companion script: `libradtran_<set>.mat` and `.csv` for the six sets of
 | `libradtran_sw_transmittance.m` | companion script: a table of cases in, T_SW out; writes the files, runs `uvspec`, caches the result |
 | `transmittance_grid_interpolant.m`, `radiative_droplet_number.m` | companion script: interpolation of the grid; the N_d that matches a measured T_SW |
 | `plot_rt_*.m`, `plot_scenes_on_rt_isolines.m` | companion script: its six figures |
+| `read_radflux_lw.m`, `add_longwave_columns.m`, `cloud_base_temperature_K.m` | longwave script: LW down and its clear-sky estimate with quality control; the new columns of the 1-min grid; the temperature at cloud base from the surface air, the LCL and the ceilometer |
+| `find_cloud_scenes_lw.m`, `build_scene_windows_lw.m` | longwave script: the filters without the daylight conditions; the 30-min scene table, night included |
+| `read_sonde_profile.m`, `read_sonde_low_levels.m`, `launches_with_surface_data.m` | longwave script: the radiosondes, their lowest 3 km, and the surface measurements around each launch |
+| `droplet_mass_absorption.m` | longwave script: the absorption coefficient of droplets per gram of water, and its size sensitivity, from the Mie table |
+| `low_cloud_sounding.m`, `write_uvspec_atmosphere_file.m`, `libradtran_lw_downwelling.m`, `sonde_lw_closure.m` | longwave script: model atmosphere, `uvspec` runs (a table of cases in, LW down out, cached), and the comparison with the pyrgeometer |
+| `lwp_binned_contrast.m`, `variance_shares.m`, `leave_one_group_out.m`, `lwp_error_clear_sky.m`, `shared_lwp_error_slopes.m` | longwave script: high-minus-low contrast in LWP bins, share of the variance per predictor, one month left out, the LWP error and the false slopes it makes |
+| `plot_lw_*.m`, `plot_emissivity_vs_lwp.m`, `plot_estimates_by_lwp.m`, `plot_variance_shares.m`, `plot_residual_time_series.m` | longwave script: its figures |
+| `estimate_text.m`, `show_table.m` | longwave script: an estimate with its interval as text; a table printed without quotation marks |
 
 Dependencies: `../SW_trans_vs_CCN/functions`, `../SW_transmittance`, `../Dedrick_2026_coupled_cases`,
 `../supersaturation/functions` (added to the path by the script). The companion script needs `functions/`,

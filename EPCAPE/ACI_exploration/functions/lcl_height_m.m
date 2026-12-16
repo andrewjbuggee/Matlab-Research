@@ -1,6 +1,10 @@
-%% Height of the lifting condensation level (LCL) above a surface air measurement
+%% Height of the lifting condensation level (LCL) with the formula of Bolton (1980)
 %
 % DESCRIPTION:
+%   NOT THE DEFAULT. The ACI scripts use the exact expression of Romps
+%   (2017), lcl_height_romps2017_m.m. This function is the alternative,
+%   chosen with S.lclMethod = "bolton1980".
+%
 %   The lifting condensation level is the height at which a parcel of
 %   surface air, lifted without mixing, becomes saturated. In a well-mixed
 %   ("coupled") marine boundary layer the cloud base sits at the LCL of the
@@ -16,8 +20,8 @@
 %
 %           T_L = 1 / [ 1/(T - 55) - ln(U/100)/2840 ] + 55
 %
-%       (Formula from Bolton 1980. The equation number, 22, is quoted from
-%       memory: check it before citing it in a paper.)
+%       (The equation number is confirmed by Romps 2017, who prints the
+%       height form of this formula as his Eq. 2.)
 %
 %   (2) Height at which the parcel reaches T_L. Below the LCL the parcel
 %       is unsaturated and cools at the dry adiabatic lapse rate
@@ -25,10 +29,9 @@
 %
 %           z_LCL = (T - T_L) / Gamma_d
 %
-%       Combining Bolton's T_L with the dry adiabatic lapse rate this way
-%       is the standard textbook route to an LCL height, but writing it as
-%       this one-line function is mine, not taken from one cited source.
-%       It neglects the small effect of water vapor on c_p (under 1 %).
+%       This is Eq. (2) of Romps (2017) with one change of mine: the heat
+%       capacity of dry air, c_pd, in place of that of the moist parcel.
+%       It neglects the small effect of water vapor on c_p (about 1 %).
 %
 %   CHECK (run 1 Dec 2026): for T = 290 K, U = 80 % this function gives
 %   T_L = 285.74 K and z_LCL = 436 m. The rule of thumb of about 125 m per
@@ -57,6 +60,8 @@
 %     the dewpoint temperature in moist air: A simple conversion and
 %     applications. Bull. Amer. Meteor. Soc., 86, 225-233,
 %     doi:10.1175/BAMS-86-2-225.
+%   Romps, D. M., 2017: Exact expression for the lifting condensation level.
+%     J. Atmos. Sci., 74, 3891-3900, doi:10.1175/JAS-D-17-0102.1.
 %
 % By Andrew John Buggee, with help from Claude
 %%

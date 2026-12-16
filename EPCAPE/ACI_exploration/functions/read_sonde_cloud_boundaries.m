@@ -20,10 +20,9 @@
 %               were not checked here), converted from above sea level to
 %               above the launch site.
 %     lcl_m     lifting condensation level of the first (surface) sample,
-%               with Bolton's (1980) LCL temperature
-%                   T_L = 1 / (1/(T - 55) - ln(RH/100)/2840) + 55   (T in K)
-%               (written from memory; equation number not checked) and a dry
-%               adiabat, z_LCL = (T - T_L) / Gamma_d, Gamma_d = 9.8 K km-1.
+%               from the exact expression of Romps (2017),
+%               lcl_height_romps2017_m.m. (Until 15 Dec 2026 this was
+%               Bolton's 1980 formula with a dry adiabat.)
 %     cw_gm4, t_cloud_C, p_cloud_hPa   Gamma_ad and the mean in-cloud
 %               temperature and pressure of the saturated layer at the LAST
 %               threshold, from compute_adiabaticity_Wood2005.m (Wood 2005,
@@ -49,7 +48,7 @@
 %   SND - table, one row per launch: t_launch (datetime, UTC, no time zone)
 %         and the columns above (m above the launch site; g m-4; deg C; hPa)
 %
-% DEPENDENCIES: nc_time_utc.m, compute_adiabaticity_Wood2005.m
+% DEPENDENCIES: nc_time_utc.m, lcl_height_romps2017_m.m, compute_adiabaticity_Wood2005.m
 %               (Hyperspectral_Cloud_Retrievals/VOCALS_REx)
 %
 % By Andrew John Buggee, with help from Claude
@@ -58,7 +57,8 @@
 function SND = read_sonde_cloud_boundaries(folder, rh_thresholds_pct, cache_file, rebuild)
 
 % raise this number whenever the contents of the cache change
-cache_version = 1;
+% (version 2, 15 Dec 2026: lcl_m from Romps 2017)
+cache_version = 2;
 use_cache = strlength(string(cache_file)) > 0;
 rh_thresholds_pct = rh_thresholds_pct(:)';
 
@@ -70,7 +70,7 @@ if use_cache && isfile(cache_file) && ~rebuild
         SND = cached.SND;
         return
     end
-    fprintf('The radiosonde cache was built for another folder or thresholds. Reading the files again.\n');
+    fprintf('The radiosonde cache is from an older version, another folder or other thresholds. Reading the files again.\n');
 end
 
 Rd  = 287.04;                       % J kg-1 K-1, dry air
@@ -147,10 +147,8 @@ for ff = 1:n
     heffter_m(ff)  = double(ncread(file, 'pbl_height_heffter')) - alt;
     liuliang_m(ff) = double(ncread(file, 'pbl_height_liu_liang')) - alt;
 
-    % LCL of the surface sample (Bolton 1980; dry adiabat)
-    TK = T(1) + 273.15;
-    TL = 1 / (1 / (TK - 55) - log(max(rh(1), 1) / 100) / 2840) + 55;
-    lcl_m(ff) = (TK - TL) / 9.8e-3;
+    % LCL of the surface sample (Romps 2017)
+    lcl_m(ff) = lcl_height_romps2017_m(T(1), rh(1), p(1));
 
     % Gamma_ad at the mean in-cloud state of the saturated layer of the last threshold
     b = baseThr(ff, end);  tp = topThr(ff, end);

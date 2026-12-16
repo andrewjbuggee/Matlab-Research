@@ -22,6 +22,7 @@
   "applyCoupled": false,
   "maxCbhAboveLcl_m": 150,
   "coupledSmooth_min": 10,
+  "lclMethod": "romps2017",
   "averageWindow_min": 30,
   "minPassFraction": 0.5,
   "minCoverage": 0.5,
@@ -34,7 +35,19 @@
   "fmExcludeRain": true,
   "useSceneAdiabaticity": false,
   "depthSource": "radar_ceilometer",
+  "sondeMaxGap_min": 0,
+  "sondeCrossDelay_min": 2,
   "sondeRh_pct": 98,
+  "fadRange": [
+    0.1,
+    2
+  ],
+  "fadClassEdges": [
+    0.1,
+    0.8,
+    1.2
+  ],
+  "drizzleDz_m": -60,
   "depthOffset_m": 0,
   "zstar": [
     0,
@@ -65,6 +78,7 @@
   "minBinCount": 8,
   "minCellCount": 15,
   "nResponseBins": 6,
+  "showBinnedMedians": false,
   "rebuildCache": false,
   "ndropQc": "strict",
   "mfrsrQc": "strict"
